@@ -6,6 +6,7 @@ homebrew cask tap for [glidify](https://glidify.de).
 
 ```bash
 brew tap qupe/tap
+brew trust qupe/tap
 brew install --cask glidify
 ```
 
