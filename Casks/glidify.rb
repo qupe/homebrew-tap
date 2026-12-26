@@ -1,6 +1,6 @@
 cask "glidify" do
-  version "2.1.0,15"
-  sha256 "2373ec66cf560fb23d316c681c786a56a7bf24f388be3a7fa329ccb1a6a13457"
+  version "2.1.1,16"
+  sha256 "eb07923243db032cc95f99a95100d6fc4fbeee77db0c6edb755ee043e1f65c7d"
 
   url "https://github.com/qupe/Glidify/releases/download/v#{version.csv.first}/Glidify-#{version.csv.first}-b#{version.csv.second}-arm64.dmg"
   name "Glidify"
