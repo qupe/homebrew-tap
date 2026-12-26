@@ -1,21 +1,23 @@
 cask "glidify" do
-  version "2.0.3,14"
-  sha256 "a22400f8ad890e6ad7d72074ad9e283dc28ab615af5eabea79d0952bf9dd30a0"
+  version "2.1.0,15"
+  sha256 "2373ec66cf560fb23d316c681c786a56a7bf24f388be3a7fa329ccb1a6a13457"
 
-  url "https://github.com/qupe/Glidify/releases/download/exp-#{version.csv.first}-b#{version.csv.second}/Glidify-#{version.csv.first}-b#{version.csv.second}-arm64.dmg"
+  url "https://github.com/qupe/Glidify/releases/download/v#{version.csv.first}/Glidify-#{version.csv.first}-b#{version.csv.second}-arm64.dmg"
   name "Glidify"
   desc "Native macOS Spotify client built with SwiftUI and AppKit"
   homepage "https://glidify.de/"
 
   livecheck do
     url "https://github.com/qupe/Glidify/releases"
-    regex(/^(?:exp|v)-?(\d+(?:\.\d+)+)(?:-b(\d+))?$/i)
+    regex(/^Glidify-(\d+(?:\.\d+)+)-b(\d+)-arm64\.dmg$/i)
     strategy :github_releases do |json, regex|
-      json.map do |release|
-        match = release["tag_name"]&.match(regex)
-        next if match.blank?
+      json.flat_map do |release|
+        next [] if release["draft"] || release["prerelease"]
 
-        match[2].present? ? "#{match[1]},#{match[2]}" : match[1]
+        Array(release["assets"]).filter_map do |asset|
+          match = asset["name"]&.match(regex)
+          match ? "#{match[1]},#{match[2]}" : nil
+        end
       end
     end
   end
